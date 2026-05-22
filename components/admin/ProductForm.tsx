@@ -246,7 +246,7 @@ export function ProductForm({
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold border-b pb-2">Downloads</h2>
+        <h2 className="text-lg font-semibold border-b pb-2 text-black">Downloads</h2>
         {downloadableFiles.map((file, i) => (
           <div key={i} className="flex flex-col gap-2">
             <div className="flex items-center gap-2">
@@ -258,7 +258,7 @@ export function ProductForm({
                   setDownloadableFiles(next);
                 }}
                 placeholder="File name"
-                className="w-1/3 px-3 py-2 text-sm border rounded-lg"
+                className="w-1/3 px-3 py-2 text-sm border rounded-lg text-black"
               />
               <input
                 value={file.url}
@@ -268,7 +268,7 @@ export function ProductForm({
                   setDownloadableFiles(next);
                 }}
                 placeholder="PDF URL"
-                className="flex-1 px-3 py-2 text-sm border rounded-lg"
+                className="flex-1 px-3 py-2 text-sm border rounded-lg text-black"
               />
               <button
                 type="button"
