@@ -53,21 +53,23 @@ function ContactPageContent() {
 
   const contactInfo = [
     {
-      icon: Phone,
-      title: 'Phone',
-      value: '+91 XXXXX XXXXX',
-      href: 'tel:+919900000000',
-    },
+    icon: Phone,
+    title: 'Phone',
+    value: ['+91 8552006666', '+91 8552003300'],
+  },
     {
       icon: Mail,
       title: 'Email',
-      value: 'info@sudhaindustries.com',
-      href: 'mailto:info@sudhaindustries.com',
+      value: 'sudhanpolymers@gmail.com',
+      href: 'mailto:sudhanpolymers@gmail.com',
     },
     {
       icon: MapPin,
       title: 'Address',
-      value: 'Address details will go here',
+      value: [
+      'Showroom 1: D-94, MIDC Area, Near Gopal Dal Mill, Jalgaon',
+      'Showroom 2: Plot No. 77, Chincholi Shivar, Opposite Buldhana Urban Warehouse, Near Jalgaon Airport, Jalgaon-Aurangabad Highway, Jalgaon',
+    ],
       href: '#',
     },
   ];
@@ -105,9 +107,17 @@ function ContactPageContent() {
                   </div>
                   <h3 className="font-semibold text-gray-900">{info.title}</h3>
                 </div>
-                <p className="text-gray-600 group-hover:text-orange-600 transition-colors">
-                  {info.value}
-                </p>
+                <div className="text-gray-600 group-hover:text-orange-600 transition-colors">
+  {Array.isArray(info.value) ? (
+    info.value.map((item, index) => (
+      <p key={index} className="mb-1">
+        {item}
+      </p>
+    ))
+  ) : (
+    <p>{info.value}</p>
+  )}
+</div>
               </a>
             );
           })}
@@ -228,8 +238,7 @@ function ContactPageContent() {
 
             {/* Map Placeholder */}
             <div className="w-full h-96 rounded-lg overflow-hidden mb-6 bg-gray-100 flex items-center justify-center">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3515.4522181101437!2d88.36389999999999!3d22.5726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0277c9d1a1a1a1%3A0x1a1a1a1a1a1a1a1a!2sCalcutta!5e0!3m2!1sen!2sin!4v1234567890"
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3725.328286639073!2d75.57822267549473!3d20.97947368946914!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd90f3c2db1aae5%3A0xb2d36b9e0e0dc3c0!2sSUDHAN%20POLYMERS%20-%20KAJARIA%20GALAXY!5e0!3m2!1sen!2sin!4v1779360667532!5m2!1sen!2sin"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
@@ -244,12 +253,8 @@ function ContactPageContent() {
               <h3 className="font-semibold text-gray-900 mb-4">Business Hours</h3>
               <div className="space-y-3 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Monday - Friday:</span>
-                  <span className="font-medium text-gray-900">9:00 AM - 6:00 PM</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Saturday:</span>
-                  <span className="font-medium text-gray-900">10:00 AM - 4:00 PM</span>
+                  <span className="text-gray-600">Monday - Saturday:</span>
+                  <span className="font-medium text-gray-900">9:00 AM - 7:00 PM</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-600">Sunday:</span>
